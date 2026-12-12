@@ -76,6 +76,7 @@ function App() {
       peers(
         [...awareness.getStates()]
           .filter(([id]) => Number.isSafeInteger(id))
+          .sort(([a], [b]) => a - b)
           .map(([id, s]) => [id, String(s.name || "Guest").slice(0, 30)]),
       );
     awareness.on("change", people);
@@ -170,15 +171,15 @@ function App() {
       <style>
         {participants
           .map(
-            ([id]) =>
+            ([id], index) =>
               ".yRemoteSelectionHead-" +
               id +
               "{border-color:" +
-              colors[id % 5] +
+              colors[index % colors.length] +
               "!important}.yRemoteSelection-" +
               id +
               "{background:" +
-              colors[id % 5] +
+              colors[index % colors.length] +
               "44}",
           )
           .join("")}
@@ -263,8 +264,8 @@ function App() {
           <aside>
             <small>In this room · {participants.length}</small>
             <div className="people">
-              {participants.map(([id, n]) => (
-                <span key={id} style={{ color: colors[id % 5] }}>
+              {participants.map(([id, n], index) => (
+                <span key={id} style={{ color: colors[index % colors.length] }}>
                   ● {n}
                   {id === doc.clientID ? " (you)" : ""}
                 </span>

@@ -72,6 +72,17 @@ def main(browser):
     expect(b.locator("aside pre")).to_have_text("965")
     expect(c.locator("aside pre")).to_have_text("965")
     expect(a.locator(".people")).to_contain_text("Imani")
+    assert (
+        len(
+            set(
+                a.locator(".people span").evaluate_all(
+                    "(spans)=>spans.map(s=>getComputedStyle(s).color)"
+                )
+            )
+        )
+        == 3
+    )
+    expect(a.locator(".yRemoteSelectionHead").first).to_be_attached()
     a.screenshot(path="artifacts/dashboard.png")
     a.get_by_text("History", exact=True).click()
     a.get_by_role("button", name="Restore v").first.click()
